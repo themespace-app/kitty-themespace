@@ -1,0 +1,37 @@
+name: Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kitty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -qy xvfb xauth libgl1-mesa-dri libegl1 libxkbcommon-x11-0
+          curl -fsSLO "https://github.com/kovidgoyal/kitty/releases/download/v0.47.1/kitty-0.47.1-x86_64.txz"
+          echo "9348ea9493ade88955dfdf4d69008cc4a4fb1b752ac8f38d471bc47188ddba04  kitty-0.47.1-x86_64.txz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/kitty" && tar xJf kitty-*.txz -C "$RUNNER_TEMP/kitty"
+      - run: LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a tests/run.sh "$RUNNER_TEMP/kitty/bin/kitty"
+
+  themes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/themes.sh --check
