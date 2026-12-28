@@ -29,7 +29,7 @@ shows() { says title:ThemeSpace | grep -qF "$1"; }
 hides() { ! shows "$1"; }
 back() { [ "$(at get-colors 2>/dev/null | awk '$1 == "background" { print $2 }')" = "$1" ]; }
 stop() { if [ -n "${pid:-}" ]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi; }
-trap 'stop; rm -rf "$home"' EXIT
+trap 'stop; sleep 0.3; rm -rf "$home" || true' EXIT
 start() {
   stop; rm -f "$home/socket"
   "$app" --listen-on "unix:$home/socket" sleep 1000 >"$home/log" 2>&1 &
