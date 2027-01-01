@@ -24,7 +24,7 @@ def read(path):
 
 def carried():
     names, *themes = read(os.path.join(HERE, "themes.tsv")).splitlines()
-    return names.split(), [line.split("\t") for line in themes]
+    return names.split("\t")[0].split(), [line.split("\t")[:4] for line in themes]
 
 
 def colors(names, text, most=None):
