@@ -8,6 +8,8 @@ home=$(mktemp -d)
 export HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_DATA_HOME="$home/.local/share" XDG_STATE_HOME="$home/.local/state" XDG_CACHE_HOME="$home/.cache"
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/themespace"
 hub="$home/hub"
+# Without this, it opens on the real screen, also in a hidden display.
+unset WAYLAND_DISPLAY
 # It can reach the pretend ThemeSpace of this test, and nothing else.
 site=$(mktemp -d)
 python3 "$here/tests/site.py" "$site" "$here/themes.tsv" >"$site/port" &
