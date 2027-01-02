@@ -68,7 +68,6 @@ row "  Mine  installed" || fail "one that was installed isn't there"
 hides "My own settings" || fail "there's nothing to go back from"
 for name in All Favorites Mine Official Community Collections; do shows " $name " || fail "no tab $name"; done
 row "662 themes" || fail "it doesn't say how many there are"
-look all
 key escape; until_so "still open" closed
 [ "$(ls "$config" | wc -l)" = 3 ] || fail "listing changed something"
 
@@ -81,6 +80,8 @@ start; until_so "not kept" back "#282a36"
 
 step "one for light mode leaves the dark one"
 menu; shows "● Dracula" || fail "it isn't marked"
+look all; key shift+tab; until_so "no collections" shows "30 collections"; look collections
+key tab; until_so "not in the first tab again" shows "● Dracula"
 key ctrl+l; until_so "no mode" hides "light and dark"
 hides installed || fail "one that kitty had is for a mode"
 find_theme catppuccin Catppuccin; key enter; until_so "still open" closed
@@ -107,7 +108,7 @@ tab "1 theme$"; row "  Mine  installed" || fail "one that was installed isn't in
 tab "661 themes$"
 [ -z "$(asked)" ] || fail "it asked ThemeSpace before someone opened Community"
 tab "2 themes$|Looking on ThemeSpace"; until_so "nothing from online" row "2 themes$"
-tab "30 collections$"; look collections
+tab "30 collections$"
 type_in everforest; until_so "no collection" row "Everforest  [0-9]+ themes"
 key enter; until_so "it isn't open" shows "ThemeSpace › Everforest"
 row "Everforest Dark|Everforest" && row " [0-9]+ themes$" || fail "nothing in the collection"
